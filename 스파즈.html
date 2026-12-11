@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08140c">
+<meta name="description" content="Sprout Fighters official website. Grow plants, earn money, and build your own army.">
+<title>SPROUT FIGHTERS | Official Website</title>
+<style>
+:root {
+  --green: #9cff62;
+  --dark: #08140c;
+  --panel: #13271a;
+  --panel-light: #183322;
+  --muted: #a9bbaa;
+  --line: #ffffff18;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--dark); color:white; font-family:Arial, sans-serif;
+  overflow-x:hidden; min-height:100vh;
+}
+body::before {
+  content:""; position:fixed; width:500px; height:500px;
+  background:#42d95712; filter:blur(100px); border-radius:50%;
+  top:10%; left:-200px; pointer-events:none; z-index:-1;
+}
+header {
+  min-height:78px; padding:0 7%; display:flex; justify-content:space-between;
+  align-items:center; gap:18px; background:#09180fee; backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--line); position:sticky; top:0; z-index:100;
+}
+.logo { font-size:22px; font-weight:900; color:var(--green); letter-spacing:2px; cursor:pointer; white-space:nowrap; }
+nav { display:flex; gap:7px; align-items:center; }
+nav button, .lang-btn {
+  background:transparent; border:0; color:#a8bbaa; padding:12px 13px;
+  cursor:pointer; font-size:13px; transition:.25s; border-radius:7px;
+}
+nav button:hover, nav button.active { color:var(--green); background:#9cff6210; }
+nav button.active { box-shadow:inset 0 -2px var(--green); border-radius:7px 7px 0 0; }
+.lang-btn { border:1px solid #9cff6255; color:var(--green); white-space:nowrap; }
+.page { display:none; min-height:75vh; animation:appear .35s ease; }
+.page.active { display:block; }
+@keyframes appear { from {opacity:0; transform:translateY(12px)} to {opacity:1; transform:translateY(0)} }
+.hero {
+  min-height:650px; display:flex; justify-content:center; align-items:center;
+  flex-direction:column; text-align:center; padding:80px 20px;
+  background:radial-gradient(ellipse at 50% 45%,#286b35 0%,#12341d 35%,#08140c 75%);
+  position:relative; overflow:hidden;
+}
+.hero::before { content:"🌿"; position:absolute; font-size:180px; opacity:.07; animation:float 7s ease-in-out infinite; top:50px; left:8%; }
+.hero::after { content:"🍃"; position:absolute; font-size:150px; opacity:.08; animation:float 8s ease-in-out infinite reverse; bottom:20px; right:8%; }
+@keyframes float { 0%,100%{transform:translateY(0) rotate(-10deg)} 50%{transform:translateY(-35px) rotate(15deg)} }
+.tag { color:var(--green); border:1px solid #9cff6266; background:#9cff6210; border-radius:40px; padding:10px 20px; font-size:12px; letter-spacing:3px; }
+h1 { font-size:clamp(48px,10vw,100px); line-height:.95; margin:30px 0; color:#a9ff78; text-shadow:0 0 35px #6cfa4666; letter-spacing:3px; }
+.hero p { color:#d0e4d1; font-size:17px; line-height:1.8; margin-bottom:30px; }
+.play-btn {
+  display:inline-block; padding:17px 35px; background:#263a2b; color:#b7c8b8;
+  border:1px solid #9cff6255; font-weight:900; border-radius:12px; font-size:15px;
+  cursor:not-allowed; text-decoration:none; box-shadow:0 5px 25px #7ef04c12;
+}
+.coming-note { color:#b8d6b9; font-size:12px; margin-top:13px; letter-spacing:1px; }
+section.content { padding:85px 8%; text-align:center; }
+.section-label { color:var(--green); font-size:12px; letter-spacing:4px; margin-bottom:15px; }
+h2 { font-size:clamp(28px,5vw,43px); margin-bottom:20px; }
+.description { color:var(--muted); line-height:1.9; margin:0 auto 42px; max-width:760px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; max-width:1050px; margin:auto; }
+.card {
+  background:linear-gradient(145deg,#183322,#101d14); border:1px solid var(--line);
+  border-radius:18px; padding:32px 24px; text-align:left; transition:.3s;
+}
+.card:hover { transform:translateY(-7px); border-color:#9cff6280; box-shadow:0 15px 35px #0005; }
+.icon { font-size:43px; margin-bottom:20px; }
+.card h3, .item h3 { color:var(--green); margin-bottom:12px; }
+.card p, .item p { color:#b0c4b2; line-height:1.8; font-size:14px; }
+.content-panel {
+  max-width:850px; margin:30px auto; background:linear-gradient(145deg,#183322,#101d14);
+  border:1px solid var(--line); border-radius:18px; padding:28px; text-align:left;
+}
+.item { padding:22px 0; border-bottom:1px solid var(--line); }
+.item:last-child { border-bottom:0; }
+.small-label { display:inline-block; font-size:11px; color:#aaff7c; background:#9cff6217; padding:6px 10px; border-radius:20px; margin-bottom:12px; }
+.coupon-code { display:flex; align-items:center; justify-content:space-between; gap:15px; background:#09170d; border:1px dashed #80c95c66; padding:14px; border-radius:9px; margin-top:15px; }
+.coupon-code strong { color:#b3ff8a; letter-spacing:2px; }
+.copy-btn { border:0; background:var(--green); color:#102015; padding:10px 15px; border-radius:7px; font-weight:bold; cursor:pointer; }
+.empty { color:#9aaf9c; text-align:center; padding:35px 10px; }
+footer { text-align:center; padding:40px 15px; border-top:1px solid var(--line); color:#829685; font-size:13px; line-height:1.9; }
+@media(max-width:800px) {
+  header { padding:14px 4%; flex-wrap:wrap; justify-content:center; }
+  .logo { width:100%; text-align:center; }
+  nav { width:100%; justify-content:center; flex-wrap:wrap; gap:2px; }
+  nav button { padding:10px 9px; font-size:12px; }
+  .hero { min-height:570px; }
+  section.content { padding:65px 6%; }
+}
+@media(max-width:420px) { nav button { padding:9px 7px; font-size:11px; } .lang-btn { padding:9px 12px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" onclick="showPage('home')">🌱 SPROUT FIGHTERS</div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-page="home" onclick="showPage('home',this)">HOME</button>
+    <button data-page="about" onclick="showPage('about',this)" data-ko="소개" data-en="ABOUT">소개</button>
+    <button data-page="news" onclick="showPage('news',this)" data-ko="소식" data-en="NEWS">소식</button>
+    <button data-page="updates" onclick="showPage('updates',this)" data-ko="업데이트" data-en="UPDATES">업데이트</button>
+    <button data-page="codes" onclick="showPage('codes',this)" data-ko="코드" data-en="CODES">코드</button>
+  </nav>
+  <button class="lang-btn" onclick="toggleLanguage()" aria-label="Switch language">ENGLISH</button>
+</header>
+
+<main>
+  <div class="page active" id="home">
+    <div class="hero">
+      <div class="tag" data-ko="성장 • 수익 • 전투" data-en="GROW • EARN • FIGHT">성장 • 수익 • 전투</div>
+      <h1>SPROUT<br>FIGHTERS</h1>
+      <p data-ko="식물을 키우고, 돈을 벌고,<br>나만의 식물 군대를 만들어 보세요." data-en="Grow your plants.<br>Earn money. Build your own army.">식물을 키우고, 돈을 벌고,<br>나만의 식물 군대를 만들어 보세요.</p>
+      <span class="play-btn" data-ko="출시 준비 중" data-en="COMING SOON">출시 준비 중</span>
+      <div class="coming-note" data-ko="ROBLOX에서 곧 만나요!" data-en="COMING SOON TO ROBLOX!">ROBLOX에서 곧 만나요!</div>
+    </div>
+    <section class="content">
+      <div class="section-label" data-ko="새로운 세계에 오신 것을 환영합니다" data-en="WELCOME TO THE WORLD">새로운 세계에 오신 것을 환영합니다</div>
+      <h2 data-ko="당신의 식물, 당신의 모험." data-en="YOUR PLANTS. YOUR ADVENTURE.">당신의 식물, 당신의 모험.</h2>
+      <p class="description" data-ko="식물을 키워 돈을 벌거나, 강력한 식물 군대를 만들어 전투에 도전하세요!" data-en="Grow plants to earn money, or build a powerful plant army and take on battles!">식물을 키워 돈을 벌거나, 강력한 식물 군대를 만들어 전투에 도전하세요!</p>
+      <div class="cards">
+        <div class="card"><div class="icon">🌱</div><h3>GROW</h3><p data-ko="다양한 식물을 구매하고 키워 보세요." data-en="Buy and grow a variety of plants.">다양한 식물을 구매하고 키워 보세요.</p></div>
+        <div class="card"><div class="icon">💰</div><h3>EARN</h3><p data-ko="식물을 키우면서 돈을 모으고 성장하세요." data-en="Earn money from your plants and expand.">식물을 키우면서 돈을 모으고 성장하세요.</p></div>
+        <div class="card"><div class="icon">⚔️</div><h3>FIGHT</h3><p data-ko="나만의 식물 군대를 만들어 전투에 도전하세요." data-en="Build your own plant army and enter the battle.">나만의 식물 군대를 만들어 전투에 도전하세요.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="page" id="about">
+    <section class="content">
+      <div class="section-label">ABOUT THE GAME</div>
+      <h2 data-ko="🌿 SPROUT FIGHTERS 알아보기" data-en="🌿 DISCOVER SPROUT FIGHTERS">🌿 SPROUT FIGHTERS 알아보기</h2>
+      <p class="description" data-ko="Sprout Fighters에서는 식물을 구매하고 키워 수익을 얻거나, 식물 군대를 만들어 전투를 즐길 수 있습니다. 어떤 방식으로 성장할지는 여러분의 선택입니다!" data-en="In Sprout Fighters, buy and grow plants to earn money, or build a plant army and enjoy battles. Choose how you want to grow!">Sprout Fighters에서는 식물을 구매하고 키워 수익을 얻거나, 식물 군대를 만들어 전투를 즐길 수 있습니다. 어떤 방식으로 성장할지는 여러분의 선택입니다!</p>
+      <div class="cards">
+        <div class="card"><div class="icon">🌻</div><h3>PLANT GROWING</h3><p data-ko="식물을 키우고 성장시키며 수익을 만들어 보세요." data-en="Grow plants, help them develop, and build your income.">식물을 키우고 성장시키며 수익을 만들어 보세요.</p></div>
+        <div class="card"><div class="icon">💵</div><h3>MAKE MONEY</h3><p data-ko="군대를 만들지 않고 식물을 키우는 것만으로도 돈을 벌 수 있어요!" data-en="You can earn money just by growing plants, even without building an army!">군대를 만들지 않고 식물을 키우는 것만으로도 돈을 벌 수 있어요!</p></div>
+        <div class="card"><div class="icon">🪖</div><h3>PLANT ARMY</h3><p data-ko="식물 군대를 구성하고 전투에 도전하세요!" data-en="Build your plant army and head into battle!">식물 군대를 구성하고 전투에 도전하세요!</p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="page" id="news">
+    <section class="content">
+      <div class="section-label">LATEST NEWS</div>
+      <h2 data-ko="📢 최신 소식" data-en="📢 LATEST NEWS">📢 최신 소식</h2>
+      <p class="description" data-ko="Sprout Fighters 개발 소식과 중요한 공지사항을 확인하세요." data-en="Find the latest development news and important announcements for Sprout Fighters.">Sprout Fighters 개발 소식과 중요한 공지사항을 확인하세요.</p>
+      <div class="content-panel">
+        <div class="item"><span class="small-label" data-ko="개발 소식" data-en="DEVELOPMENT">개발 소식</span><h3 data-ko="Sprout Fighters 공식 홈페이지 오픈 준비!" data-en="The Sprout Fighters website is getting ready!">Sprout Fighters 공식 홈페이지 오픈 준비!</h3><p data-ko="공식 홈페이지를 준비하고 있습니다. 새로운 소식은 이곳에서 확인할 수 있어요." data-en="We are preparing the official website. Check back here for more news!">공식 홈페이지를 준비하고 있습니다. 새로운 소식은 이곳에서 확인할 수 있어요.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="page" id="updates">
+    <section class="content">
+      <div class="section-label">UPDATE LOG</div>
+      <h2 data-ko="🔧 업데이트 기록" data-en="🔧 UPDATE LOG">🔧 업데이트 기록</h2>
+      <p class="description" data-ko="Sprout Fighters의 개발 및 업데이트 내역을 확인하세요." data-en="Follow the development progress and update history of Sprout Fighters.">Sprout Fighters의 개발 및 업데이트 내역을 확인하세요.</p>
+      <div class="content-panel">
+        <div class="item"><span class="small-label">WEBSITE</span><h3 data-ko="공식 홈페이지 초기 버전" data-en="Official Website — Initial Version">공식 홈페이지 초기 버전</h3><p data-ko="한국어와 영어 지원, 페이지별 메뉴, 출시 예정 안내를 추가했습니다." data-en="Added Korean and English support, separate navigation pages, and a coming soon notice.">한국어와 영어 지원, 페이지별 메뉴, 출시 예정 안내를 추가했습니다.</p></div>
+        <div class="empty" data-ko="게임 업데이트 소식은 준비되는 대로 공개됩니다." data-en="Game update news will be posted here when available.">게임 업데이트 소식은 준비되는 대로 공개됩니다.</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="page" id="codes">
+    <section class="content">
+      <div class="section-label">FREE REWARDS</div>
+      <h2 data-ko="🎁 보상 코드" data-en="🎁 REDEEM CODES">🎁 보상 코드</h2>
+      <p class="description" data-ko="새로운 쿠폰 코드가 공개되면 이곳에서 확인할 수 있습니다." data-en="When new redeem codes are released, you will find them here.">새로운 쿠폰 코드가 공개되면 이곳에서 확인할 수 있습니다.</p>
+      <div class="content-panel"><div class="empty" data-ko="아직 공개된 코드가 없습니다. 게임 출시를 기대해 주세요!" data-en="There are no active codes yet. Stay tuned for the game launch!">아직 공개된 코드가 없습니다. 게임 출시를 기대해 주세요!</div></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>🌱 <strong>SPROUT FIGHTERS</strong></p>
+  <p data-ko="식물을 키우고, 나만의 세계를 만드세요." data-en="Grow your plants. Build your world.">식물을 키우고, 나만의 세계를 만드세요.</p>
+  <p style="margin-top:12px;">© 2026 SPROUT FIGHTERS · <span data-ko="독립적으로 개발 중인 Roblox 게임 프로젝트" data-en="An independently developed Roblox game project">독립적으로 개발 중인 Roblox 게임 프로젝트</span></p>
+</footer>
+
+<script>
+let currentLanguage = "ko";
+
+function showPage(page, button) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  const target = document.getElementById(page);
+  if (target) target.classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  const activeButton = button || document.querySelector(`nav button[data-page="${page}"]`);
+  if (activeButton) activeButton.classList.add("active");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "ko" ? "en" : "ko";
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelectorAll("[data-ko][data-en]").forEach(element => {
+    element.textContent = element.dataset[currentLanguage];
+  });
+
+  document.querySelector(".lang-btn").textContent =
+    currentLanguage === "ko" ? "ENGLISH" : "한국어";
+}
+
+</script>
+</body>
+</html>
